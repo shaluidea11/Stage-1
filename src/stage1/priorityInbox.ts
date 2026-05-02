@@ -130,7 +130,7 @@ async function fetchNotifications(): Promise<RawNotification[]> {
       throw new Error(`HTTP ${response.status}`);
     }
 
-    const data = await response.json();
+    const data: any = await response.json();
 
     // The response may be an array directly or nested under a key
     const notifications: RawNotification[] = Array.isArray(data)

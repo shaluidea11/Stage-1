@@ -7,6 +7,8 @@
  * This module replaces ALL console.log usage across the project.
  */
 
+import { CONFIG } from "../config";
+
 // ── Types ──────────────────────────────────────────────────────────────────────
 
 type LogLevel = "debug" | "info" | "warn" | "error" | "fatal";
@@ -34,8 +36,8 @@ interface LogPayload {
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 
-const LOG_ENDPOINT = "http://20.207.122.201/evaluation-service/logs";
-const AUTH_HEADER = "YOUR_API_KEY_HERE";
+const LOG_ENDPOINT = `${CONFIG.BASE_URL}${CONFIG.ENDPOINTS.LOGS}`;
+const AUTH_HEADER = CONFIG.AUTH_TOKEN;
 
 const VALID_LEVELS: ReadonlySet<string> = new Set<LogLevel>([
   "debug",

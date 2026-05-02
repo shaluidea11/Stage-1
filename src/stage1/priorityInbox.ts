@@ -8,6 +8,7 @@
  */
 
 import { Log } from "../logger";
+import { CONFIG } from "../config";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -29,9 +30,8 @@ interface ScoredNotification {
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 
-const API_URL =
-  "http://20.207.122.201/evaluation-service/notifications";
-const AUTH_HEADER = "YOUR_API_KEY_HERE";
+const API_URL = `${CONFIG.BASE_URL}${CONFIG.ENDPOINTS.NOTIFICATIONS}`;
+const AUTH_HEADER = CONFIG.AUTH_TOKEN;
 
 const TYPE_WEIGHTS: Record<string, number> = {
   placement: 3,

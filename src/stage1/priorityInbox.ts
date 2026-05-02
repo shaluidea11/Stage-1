@@ -13,18 +13,18 @@ import { CONFIG } from "../config";
 // ── Types ──────────────────────────────────────────────────────────────────────
 
 interface RawNotification {
-  id: string;
-  type: string;
-  message: string;
-  timestamp: string;
+  ID: string;
+  Type: string;
+  Message: string;
+  Timestamp: string;
   [key: string]: unknown; // tolerate extra fields
 }
 
 interface ScoredNotification {
-  id: string;
-  type: string;
-  message: string;
-  timestamp: string;
+  ID: string;
+  Type: string;
+  Message: string;
+  Timestamp: string;
   score: number;
 }
 
@@ -160,14 +160,14 @@ function scoreNotifications(
   if (notifications.length === 0) return [];
 
   // Parse all timestamps to epoch-ms
-  const timestamps = notifications.map((n) => new Date(n.timestamp).getTime());
+  const timestamps = notifications.map((n) => new Date(n.Timestamp).getTime());
   const minTs = Math.min(...timestamps);
   const maxTs = Math.max(...timestamps);
   const tsRange = maxTs - minTs || 1; // avoid division by zero
 
   return notifications.map((n, i) => {
     // Type weight (default to 1 if type is unknown)
-    const typeWeight = TYPE_WEIGHTS[n.type.toLowerCase()] ?? 1;
+    const typeWeight = TYPE_WEIGHTS[n.Type.toLowerCase()] ?? 1;
 
     // Recency score: normalize to [0, 1] where newest = 1
     const recencyScore = (timestamps[i] - minTs) / tsRange;
@@ -177,10 +177,10 @@ function scoreNotifications(
       typeWeight * TYPE_WEIGHT_FACTOR + recencyScore * RECENCY_FACTOR;
 
     return {
-      id: n.id,
-      type: n.type,
-      message: n.message,
-      timestamp: n.timestamp,
+      ID: n.ID,
+      Type: n.Type,
+      Message: n.Message,
+      Timestamp: n.Timestamp,
       score: parseFloat(score.toFixed(4)),
     };
   });
@@ -210,12 +210,12 @@ function printTopNotifications(top: ScoredNotification[]): void {
 
   top.forEach((n, i) => {
     const rank = String(i + 1).padEnd(4);
-    const id = n.id.padEnd(26);
-    const type = n.type.padEnd(12);
-    const msg = n.message.length > 30
-      ? n.message.substring(0, 27) + "..."
-      : n.message.padEnd(30);
-    const ts = n.timestamp.padEnd(22);
+    const id = n.ID.padEnd(26);
+    const type = n.Type.padEnd(12);
+    const msg = n.Message.length > 30
+      ? n.Message.substring(0, 27) + "..."
+      : n.Message.padEnd(30);
+    const ts = n.Timestamp.padEnd(22);
     const score = n.score.toFixed(4);
 
     process.stdout.write(`  ${rank} | ${id} | ${type} | ${msg} | ${ts} | ${score}\n`);
